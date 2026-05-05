@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Секретное поздравление</title>
+</head>
+<body>
+    <h2>Введите ключ шифрования:</h2>
+    <input type="text" id="key" placeholder="код">
+    <button onclick="check()">Расшифровать</button>
+    <p id="secret" style="display:none; font-size:24px; color:green;"></p>
+
+    <script>
+        function check() {
+            let userKey = document.getElementById("key").value;
+            let currentTime = new Date().getHours();
+            // Правильный ключ = текущий час (от 0 до 23) + 5
+            let correctKey = (currentTime + 5) % 24;
+            if (userKey == correctKey) {
+                document.getElementById("secret").innerHTML = "🎉 С Днём шифровальщика! Желаю, чтобы твои дешифровки всегда были быстрее хакерских атак! 🎉";
+                document.getElementById("secret").style.display = "block";
+            } else {
+                alert("Неверный ключ. Попробуйте ещё раз.");
+            }
+        }
+    </script>
+</body>
+</html>
